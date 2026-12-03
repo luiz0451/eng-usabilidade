@@ -32,3 +32,18 @@
 !entrega1/relatorio/figuras/*
 # Figuras da Entrega 2 (esboços, fluxo, wireframe, telas)
 !entrega2/**/figuras/*
+
+# Script de transcrição da Entrega 3
+!entrega3/transcrever.py
+
+# Dados que identificam participantes: áudios, cache bruto do Whisper e tabela nome -> código.
+*.m4a
+*.mp3
+*.wav
+*.ogg
+*.opus
+entrega3/participantes.json
+entrega3/whisper_bruto/
+
+# Transcrições anonimizadas (P1, P2...)
+!entrega3/transcricoes/*.md
