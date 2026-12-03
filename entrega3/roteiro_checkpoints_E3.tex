@@ -1,0 +1,324 @@
+% Roteiro do teste de usabilidade e checkpoints da Entrega 3, UC Engenharia de Usabilidade, UnDF, 2/2026
+% Fontes: UCEngUs_projeto_E3.pdf, UCEngUs_E3_SUS.pdf, UCEngUs_dados_GrupoX.xlsx, matriz do Grupo B,
+%         relatório da E1 e memorial da E2.
+% Compilar: latexmk -lualatex roteiro_checkpoints_E3.tex
+\documentclass[11pt,a4paper]{article}
+
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage[brazil]{babel}
+\usepackage[a4paper,margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+
+% Cores institucionais (Manual da Marca UnDF, p. 17)
+\definecolor{undfpreto}{RGB}{35,31,32}
+\definecolor{undfmarinho}{RGB}{39,48,110}
+\definecolor{undfazul}{RGB}{32,98,175}
+\definecolor{cinza}{RGB}{80,80,80}
+\definecolor{fundofala}{RGB}{235,240,250}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.6pt}
+\renewcommand{\headrule}{{\color{undfazul}\hrule height\headrulewidth}}
+\fancyhead[L]{\small\color{undfmarinho}Entrega 3: roteiro e checkpoints}
+\fancyhead[R]{\small\color{undfmarinho}UnDF, Engenharia de Usabilidade, Grupo B}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{plain}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}\fancyfoot[C]{\small\thepage}}
+
+\titleformat{\section}{\large\bfseries\color{undfmarinho}}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries\color{undfazul}}{\thesubsection}{0.5em}{}
+\titlespacing*{\subsection}{0pt}{0.9em}{0.2em}
+
+% Caixa de seleção desenhada (Times New Roman não tem o glifo)
+\newcommand{\caixa}{{\color{undfazul}\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.6pt}%
+  \fbox{\phantom{\rule{1.4ex}{1.4ex}}}}}
+\newlist{checks}{itemize}{1}
+\setlist[checks]{label=\caixa,leftmargin=1.5em,itemsep=0.35em,topsep=0.2em}
+% Detalhe curto abaixo do item
+\newcommand{\obs}[1]{\\{\small\color{cinza}#1}}
+% Texto que o moderador lê em voz alta
+\newcommand{\fala}[1]{\par\smallskip\noindent\colorbox{fundofala}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\smallskip}
+% Etapa do roteiro: número, título e duração
+\newcommand{\passo}[3]{\par\medskip{\color{undfazul}\bfseries #1. #2}\enspace{\small\color{cinza}(#3)}\par\smallskip}
+% Orientação ao moderador (não é lida)
+\newcommand{\nota}[1]{{\small\color{cinza}#1}}
+\newcommand{\linha}[1][4cm]{\rule{#1}{0.4pt}}
+
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.3em}
+
+\begin{document}
+\color{undfpreto}
+\thispagestyle{plain}
+
+\begin{center}
+  \includegraphics[width=5.5cm]{../assets/marca/undf-horizontal.pdf}\par\vspace{0.8em}
+  {\Large\bfseries\color{undfmarinho}Entrega 3: roteiro do teste e checkpoints}\par\vspace{0.2em}
+  {\small Entrega no Moodle e apresentação em 15/12, até o início da aula}
+\end{center}
+
+% =====================================================================
+\section{Roteiro da sessão}
+
+\passo{A}{Preparação}{antes de gravar}
+
+\begin{checks}
+  \item Abra a cópia congelada do protótipo na Tela 01, em modo de apresentação (tela cheia, sem a interface do Figma). Para a C3, use celular de até 412 px.
+  \item Defina o código do participante (P1, P2\ldots). Nomes não aparecem no relatório nem na planilha.
+  \item Entregue o termo (Apêndice~\ref{ap:termo}) e só comece a gravar depois da assinatura.
+  \item Cronômetro zerado, cartão da Tarefa 4, SUS e folha do observador (Apêndice~\ref{ap:folha}) à mão.
+\end{checks}
+
+\passo{B}{Abertura e perfil}{gravando, 3 min}
+
+``Olá! Obrigado por participar. Eu sou [nome], e [nome] vai acompanhar e anotar. Esta avaliação faz
+parte da disciplina de Engenharia de Usabilidade da UnDF. Nosso objetivo é testar este protótipo
+de site, e não avaliar você. Se algo não funcionar ou parecer confuso, o problema é do desenho da
+tela.''
+
+``Você vai fazer quatro tarefas curtas, na ordem em que elas acontecem no site. Em algumas, peço
+que faça em silêncio, para medirmos o tempo sem interrupção, e conversamos logo depois. Em
+outras, peço que pense em voz alta, falando o que está procurando ou achando confuso. No final,
+você responde a um questionário rápido de 10 perguntas. Antes de começar: você leu e assinou o
+termo e concorda em ter a tela e a voz gravadas?''
+
+\nota{Espere o ``sim'' e anote a minutagem. Depois pergunte a faixa de idade, se a pessoa costuma resolver serviços pela internet sozinha ou com ajuda e se usa mais celular ou computador. Anote faixa etária, classe (C1, C2 ou C3) e modalidade.}
+
+\passo{C}{Tarefas}{até 20 min}
+
+As tarefas seguem a ordem do protótipo: busca do serviço (Telas 01 a 03), login gov.br (Tela 04),
+orientações (Tela 05) e formulário (Telas 06 a 06c). Leia cada texto igual para todos, sem citar
+o caminho nem as palavras dos botões.
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{|P{0.4cm}|P{1.4cm}|Y|P{3cm}|P{2.2cm}|}\hline
+  \textbf{T} & \textbf{Modo} & \textbf{Critério de sucesso} & \textbf{Limite} & \textbf{Requisitos} \\\hline
+  1 & Silêncio & Tela 04 aberta com o serviço do imposto escolhido, sem ajuda & 2 min de referência; encerrar aos 7 min & RU01 a RU06 \\\hline
+  2 & Silêncio & Tela 05 aberta depois do login simulado, sem ajuda & 3 min de referência; encerrar aos 5 min & RU04 e RU05 (complemento) \\\hline
+  3 & Voz alta & Diz os documentos da Tela 05 e abre a Tela 06 & sem limite rígido; encerrar aos 5 min & achado A8, decisão D5 \\\hline
+  4 & Voz alta & Confere o assunto, envia e aponta o protocolo na Tela 06c & sem limite rígido; encerrar aos 5 min & RU07 e RU08 (pelo SUS) \\\hline
+\end{tabularx}
+\end{center}
+
+\nota{O cronômetro de cada tarefa começa quando você termina de ler e para no critério de sucesso. Se a pessoa pedir ajuda, responda só ``O que você faria agora?''. Qualquer dica de tela, botão ou palavra conta como ajuda, e a tarefa fica sem sucesso. Se uma tarefa falhar, leve o protótipo até a tela inicial da próxima sem comentar o caminho.}
+
+\needspace{5\baselineskip}\textbf{Tarefa 1, em silêncio}
+\fala{Você acabou de comprar um imóvel no Distrito Federal e precisa começar o pedido para pagar o
+imposto cobrado nessa compra. A partir desta página, encontre o serviço certo e siga até o site
+pedir para você se identificar. Me avise quando chegar.}
+\nota{Anote a rota (busca, lista de atalhos ou navegação por assunto) e cada erro de rota com a minutagem. Ao final: ``Como foi encontrar o serviço? Algum nome te confundiu?''}
+
+\needspace{5\baselineskip}\textbf{Tarefa 2, em silêncio}
+\fala{Para continuar o pedido, o site precisa confirmar quem você é. Faça isso e me avise quando
+passar dessa etapa.}
+\nota{Ao final: ``O que você entendeu que aconteceu nessa etapa?''}
+
+\needspace{5\baselineskip}\textbf{Tarefa 3, em voz alta}
+\fala{A partir de agora, fale em voz alta o que está pensando. Antes de preencher o pedido, você
+quer saber o que precisa ter em mãos. Descubra o que será pedido e siga para o pedido.}
+\nota{Se a pessoa ficar calada, pergunte ``O que você está pensando?''. Os documentos da Tela 05 são matrícula do imóvel, contrato ou escritura e valor da compra.}
+
+\needspace{5\baselineskip}\textbf{Tarefa 4, em voz alta}
+\fala{O pedido está aberto. Confira se ele corresponde ao que você quer pedir, preencha o que
+falta com os dados deste cartão, envie e me mostre onde está a confirmação.\par\smallskip
+\textit{Cartão:} e-mail \texttt{joana.teste@exemplo.com}; matrícula do imóvel \texttt{123456};
+descrição: quero pagar o imposto da compra do meu apartamento.}
+
+\nota{Inspeção por pares: se alguma ficha (I1 a I4) apontou problema de severidade 3 ou 4 no fluxo, faça a pergunta correspondente logo após a tarefa daquela tela e registre na coluna ``Pergunta de teste'' da seção 3.1.}
+
+AI\linha[1cm], tarefa \linha[0.8cm]: \linha[11.5cm]
+
+AI\linha[1cm], tarefa \linha[0.8cm]: \linha[11.5cm]
+
+AI\linha[1cm], tarefa \linha[0.8cm]: \linha[11.5cm]
+
+\passo{D}{Encerramento com o SUS}{5 min}
+
+\nota{Aplique logo após a Tarefa 4, antes de qualquer comentário sobre o desempenho. Texto e ordem da versão brasileira, sem adaptação. Para quem tem dificuldade de leitura, leia cada item em voz alta e anote o número dito.}
+
+``Para cada afirmação, marque um X em uma única coluna, de 1 a 5, de acordo com a sua opinião
+sobre o sistema que você acabou de usar. O número 1 significa discordo totalmente, e o número 5
+significa concordo totalmente. Responda a todas as afirmações. Quando ficar em dúvida, marque o
+número 3.''
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{|P{0.6cm}|Y|*{5}{P{0.35cm}|}}\hline
+  \textbf{Nº} & \textbf{Afirmação} & 1 & 2 & 3 & 4 & 5 \\\hline
+  1 & Eu acho que gostaria de usar esse sistema frequentemente. & & & & & \\\hline
+  2 & Eu achei esse sistema desnecessariamente complexo. & & & & & \\\hline
+  3 & Eu achei esse sistema fácil de usar. & & & & & \\\hline
+  4 & Eu achei que precisaria de ajuda de uma pessoa técnica para ser capaz de usar esse sistema. & & & & & \\\hline
+  5 & Eu achei que as várias funções desse sistema foram bem integradas. & & & & & \\\hline
+  6 & Eu acho que o sistema apresenta muita inconsistência. & & & & & \\\hline
+  7 & Eu imagino que a maioria das pessoas pode aprender a usar esse sistema rapidamente. & & & & & \\\hline
+  8 & Eu achei esse sistema muito pesado para usar. & & & & & \\\hline
+  9 & Eu me senti muito seguro usando o sistema. & & & & & \\\hline
+  10 & Eu precisei aprender muitas coisas antes que pudesse utilizar esse sistema. & & & & & \\\hline
+\end{tabularx}
+\end{center}
+{\small\color{cinza}Versão brasileira de Lourenço, Carmona e Lopes (2022). O escore é calculado pela planilha.}
+
+Depois do SUS, a sondagem final: ``O que foi mais fácil? O que mais atrapalhou? Quer comentar mais
+alguma coisa?'' Agradeça, pare a gravação e salve o vídeo como \texttt{UCEngUs\_E3\_GrupoB\_P1.mp4}
+(P2, P3\ldots) no Drive institucional.
+
+% =====================================================================
+\section{Checkpoints}
+
+\subsection{Participantes e sessões}
+\begin{checks}
+  \item Ao menos cinco participantes válidos. Vale recrutar seis, caso uma sessão se perca.
+  \item Participantes de pelo menos duas classes. C1 e C2 cobrem RU01, RU02 e RU04 a RU08. RU03 só é verificado com participante da C3 usando celular.
+  \item Todos com 18 anos ou mais e de fora da turma.
+  \item Cada integrante modera ao menos uma sessão.
+  \item Sessão presencial para idosos e pessoas com pouca familiaridade com a internet.
+  \item Mesmo texto de tarefa para todos, na ordem do fluxo.
+  \item Tarefas 1 e 2 em silêncio, porque têm requisito de tempo. Tarefas 3 e 4 em voz alta.
+  \item SUS no fim, antes de falar do desempenho.
+  \item Termo assinado antes da gravação. No relatório e na planilha, só os códigos P1, P2\ldots
+  \item Nenhum dado gerado ou completado por IA. Transcrição automática pode, desde que conferida e declarada na seção 3.5.
+\end{checks}
+
+\subsection{Como registrar}
+\begin{checks}
+  \item Sucesso: 1 quando a pessoa cumpre o critério da tarefa sem receber indicação de caminho. 0 em qualquer outro caso.
+  \item Tempo: em segundos, do fim da leitura da tarefa até a tela final. Anote também o tempo das falhas.
+  \item Erro de rota (só na Tarefa 1): abrir um item que não leva ao serviço e precisar voltar.
+    \obs{Corrigir o texto da busca antes de buscar não conta. Abrir ``Contestar valor'' e voltar conta.}
+\end{checks}
+
+\subsection{Planilha de dados}
+\begin{checks}
+  \item Apague as linhas amarelas de exemplo antes de lançar os dados.
+  \item Preencha nesta ordem: Classes, Participantes, Execuções, SUS, Requisitos. Só as células brancas.
+  \item Na aba Requisitos, copie o alvo da matriz da E1 sem alterar.
+    \obs{A planilha aceita um alvo por requisito. Use o alvo planejado: 80 (RU01 a RU03), 300 s (RU04 e RU05), 1 erro (RU06) e 87,5 (RU07 e RU08). Confirme com a professora se RU04, RU05 e RU06 podem usar as métricas de tempo e de erros da planilha, já que na E1 eles são proporções.}
+  \item Cada requisito usa só os participantes da sua classe. Na linha do SUS, a coluna Tarefa fica em branco.
+\end{checks}
+
+\subsection{Relatório}
+\begin{checks}
+  \item 3.1, inspeção por pares: fichas I1 a I4 em ordem alfabética do inspetor, número de fichas recebidas, um achado por problema e tela (AI01, AI02\ldots), heurística, inspetores (``I1, I3 (2 de 4)''), faixa de severidade dos inspetores, nota do grupo e indicação de pergunta de teste.
+    \obs{Se a nota do grupo ficar fora da faixa, justifique em uma frase.}
+  \item 3.2, descrição dos testes: link da cópia do protótipo, data em que foi congelada e limites que afetam o teste. Tarefas com cenário, critério de sucesso, limite de tempo, requisitos e modo de fala. Tabela de participantes com código, classe, faixa etária, modalidade, data, moderador, observador e arquivo da gravação.
+  \item 3.3.1, requisitos de usabilidade: tabela da aba Requisitos com resultado, limites e veredito (atende, não atende, inconclusivo ou não verificado). Um parágrafo para cada ``não atende''.
+    \obs{Taxa observada sem o intervalo não comprova o alvo.}
+  \item 3.3.2, acessibilidade: RA01 a RA12 inspecionados no protótipo, com resultado (conforme, não conforme ou não verificável no protótipo), captura numerada e ferramenta usada.
+  \item 3.3.3, SUS: média, limites unilaterais de 95\% e nota na escala de Lewis e Sauro (2018).
+  \item 3.3.4, achados do teste: no mínimo cinco (AT01, AT02\ldots), cada um com comportamento, frequência, evidência (participante, minutagem e fala), diagnóstico, severidade e recomendação.
+  \item 3.3.5, backlog: achados da inspeção e do teste juntos, com fonte, severidade, requisito afetado e decisão. Justifique as decisões dos itens de severidade 3 e 4 e dos requisitos que não atendem.
+  \item 3.4: o que cada integrante fez e quais sessões moderou e observou.
+  \item 3.5: ferramentas de IA usadas, como e em que etapa.
+  \item Todo número do relatório pode ser recalculado pela planilha.
+\end{checks}
+
+\subsection{Matriz de rastreabilidade}
+\begin{checks}
+  \item Mesmo arquivo das entregas anteriores, com as três colunas da E3 preenchidas para RU01 a RU08 e RA01 a RA12.
+  \item Resultado medido com a base (x de n) e os limites. Para os RA, conforme, não conforme ou não verificável no protótipo.
+  \item Veredito: atende, não atende, inconclusivo ou não verificado.
+  \item Hipótese de falha, com os códigos AI e AT, sempre que o veredito não for ``atende''.
+\end{checks}
+
+Para escrever a hipótese de falha, cada requisito se liga às decisões da E2 assim:
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{|P{5.2cm}|Y|Y|}\hline
+  \textbf{Decisão da E2} & \textbf{Usabilidade} & \textbf{Acessibilidade} \\\hline
+  D1, estrutura da tela principal & RU01, RU02, RU04, RU06 & RA01, RA05, RA12 \\\hline
+  D2, acesso precário & RU03 & RA04, RA07 \\\hline
+  D3, linguagem simples & RU01, RU02, RU05, RU06 & RA08, RA10 \\\hline
+  D4, DSGov e contraste & RU07, RU08 & RA02, RA03, RA06, RA08 \\\hline
+  D5, pré-requisitos e formulário & RU04, RU05, RU07, RU08 & RA01, RA09, RA10, RA11 \\\hline
+\end{tabularx}
+\end{center}
+
+\subsection{Apresentação em 15/12}
+\begin{checks}
+  \item Até 10 minutos de apresentação e 4 de perguntas, com todos os integrantes falando.
+  \item Nesta ordem: serviço e fluxo crítico, percurso no protótipo testado, como o teste foi feito, vereditos, dois ou três achados com o trecho da gravação e decisões do backlog para severidade 3 e 4.
+  \item Ter à mão o trecho de gravação de qualquer resultado, caso a professora peça.
+\end{checks}
+
+\subsection{Entregáveis}
+\begin{checks}
+  \item Relatório com as seções 3.1 a 3.5: \texttt{UCEngUs\_E3\_GrupoB.pdf}.
+  \item Planilha de dados: \texttt{UCEngUs\_dados\_GrupoB.xlsx}.
+  \item Matriz: \texttt{UCEngUs\_matriz\_GrupoB.xlsx}.
+  \item Pasta \texttt{UCEngUs\_E3\_GrupoB} no Drive institucional, compartilhada com a professora, com gravações e transcrições. O link vai no relatório.
+  \item Slides: \texttt{UCEngUs\_slides\_GrupoB.pdf}.
+  \item Formulário de avaliação intragrupo até 16/12, às 23h59.
+\end{checks}
+
+% =====================================================================
+\appendix
+\section{Folha do observador}\label{ap:folha}
+
+Participante: P\linha[1cm] \quad Classe: \linha[1.2cm] \quad Faixa etária: \linha[2cm] \quad Aparelho: \linha[2.5cm]
+
+Data: \linha[2.5cm] \quad Modalidade: \linha[2.5cm] \quad Moderador: \linha[3cm] \quad Observador: \linha[3cm]
+
+Termo assinado: \caixa \quad Minutagem do consentimento gravado: \linha[2cm] \quad Rota na T1: \caixa\ busca \caixa\ atalhos \caixa\ assunto
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{|P{1.1cm}|P{1.2cm}|P{1.2cm}|P{1cm}|P{1.1cm}|P{1.6cm}|Y|}\hline
+  \textbf{Tarefa} & \textbf{Sucesso} & \textbf{Tempo (s)} & \textbf{Erros} & \textbf{Ajuda} & \textbf{Minutagem} & \textbf{Observação} \\\hline
+  1\rule{0pt}{2.2em} & & & & & & \\\hline
+  2\rule{0pt}{2.2em} & & & & & & \\\hline
+  3\rule{0pt}{2.2em} & & & & & & \\\hline
+  4\rule{0pt}{2.2em} & & & & & & \\\hline
+\end{tabularx}
+\end{center}
+
+\begin{center}\small
+\begin{tabularx}{\textwidth}{|P{2cm}|Y|}\hline
+  \textbf{Minutagem} & \textbf{Erros de rota e falas marcantes} \\\hline
+  \rule{0pt}{1.4em} & \\\hline
+  \rule{0pt}{1.4em} & \\\hline
+  \rule{0pt}{1.4em} & \\\hline
+  \rule{0pt}{1.4em} & \\\hline
+  \rule{0pt}{1.4em} & \\\hline
+\end{tabularx}
+\end{center}
+
+\section{Termo de consentimento}\label{ap:termo}
+
+\textbf{UnDF, Engenharia de Usabilidade, 2/2026, Grupo B}
+
+Você está sendo convidado a testar o protótipo de um site de serviços da Receita do Distrito
+Federal. É uma atividade de ensino, sem finalidade de pesquisa
+científica, e por isso dispensada de registro no sistema CEP/Conep (Resolução CNS n.º 510/2016,
+art. 1.º, parágrafo único, inciso VIII).
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.15em]
+  \item A sessão dura cerca de 40 minutos. Você fará algumas atividades no site e responderá a um questionário e a algumas perguntas.
+  \item A tela e a sua voz serão gravadas. A câmera não é necessária.
+  \item Quem está sendo avaliado é o site, não você.
+  \item Você pode parar a qualquer momento ou deixar de responder qualquer pergunta, sem prejuízo.
+  \item No trabalho, você aparece só por um código, como P1. Seu nome não é divulgado.
+  \item As gravações e este termo ficam com o grupo e a professora e serão apagados depois da publicação das notas finais.
+\end{itemize}
+
+Declaro que tenho 18 anos ou mais, que não sou aluno desta turma, que li este termo e que
+concordo em participar e em ter a tela e a voz gravadas.
+
+\vspace{1.5em}
+Nome: \linha[9cm] \qquad Código: P\linha[1cm]
+
+\vspace{1em}
+Assinatura: \linha[8cm] \qquad Data: \linha[1cm]/\linha[1cm]/2026
+
+\end{document}
