@@ -35,6 +35,10 @@
 !entrega3/relatorio/figuras/*
 !entrega3/planilhas/*
 
+# Slides da Entrega 3 (Typst)
+!*.typ
+!entrega3/slides/figuras/*
+
 # Script de transcrição da Entrega 3
 !entrega3/transcrever.py
 
