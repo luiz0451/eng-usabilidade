@@ -32,6 +32,7 @@
 !entrega1/relatorio/figuras/*
 # Figuras da Entrega 2 (esboços, fluxo, wireframe, telas)
 !entrega2/**/figuras/*
+!entrega3/relatorio/figuras/*
 
 # Script de transcrição da Entrega 3
 !entrega3/transcrever.py

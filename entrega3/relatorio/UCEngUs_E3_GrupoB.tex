@@ -1,0 +1,737 @@
+% =====================================================================
+% Relatório da Entrega 3 -- Engenharia de Usabilidade (UnDF, 2/2026)
+% Compilar com: latexmk -pdf (pdfLaTeX) ou -xelatex. Fonte única: Times.
+% Todas as páginas em A4 retrato, sem páginas giradas.
+% =====================================================================
+\documentclass[
+  12pt,
+  oneside,
+  a4paper,
+  chapter=TITLE,
+  section=TITLE,
+  english,
+  brazilian
+]{abntex2}
+
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{mathptmx}
+  % Uma única família em todo o documento: Times também no lugar de
+  % Helvetica (sf) e Courier (tt).
+  \renewcommand{\sfdefault}{ptm}
+  \renewcommand{\ttdefault}{ptm}
+\else
+  \usepackage{fontspec}
+  \IfFontExistsTF{Times New Roman}{%
+    \setmainfont{Times New Roman}\setsansfont{Times New Roman}\setmonofont{Times New Roman}}{%
+    \IfFontExistsTF{Liberation Serif}{%
+      \setmainfont{Liberation Serif}\setsansfont{Liberation Serif}\setmonofont{Liberation Serif}}{%
+      \setmainfont{TeX Gyre Termes}\setsansfont{TeX Gyre Termes}\setmonofont{TeX Gyre Termes}}}
+\fi
+\usepackage{amsmath}
+\usepackage{indentfirst}
+\usepackage{graphicx}
+\graphicspath{{./}{../}}
+\usepackage{xcolor}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage[alf,abnt-etal-list=3]{abntex2cite}
+\usepackage{xurl}
+\urlstyle{same}
+\Urlmuskip=0mu plus 1mu
+% NBR 6023:2018: endereço eletrônico sem os sinais < >
+\def\UrlLeft{}\def\UrlRight{}
+
+% NBR 10520:2023: citações entre parênteses com apenas a inicial maiúscula
+\newcommand{\citenbr}[1]{(\citeauthoronline{#1}, \citeyear{#1})}
+\newcommand{\citenbrdois}[2]{(\citeauthoronline{#1}, \citeyear{#1}; \citeauthoronline{#2}, \citeyear{#2})}
+\newcommand{\citenbrent}[3]{(#2, \citeyear{#1})\nocite{#1}}
+
+\renewcommand{\arraystretch}{1.15}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.9}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{3}
+\setcounter{totalnumber}{6}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\makeatother
+\AtBeginDocument{%
+  \renewcommand{\fonte}[1]{\par\vspace{3pt}{\footnotesize\raggedright\noindent Fonte: #1\par}\vspace{4pt}}%
+  \renewcommand{\nota}[1]{\par\vspace{2pt}{\footnotesize\raggedright\noindent Nota: #1\par}\vspace{4pt}}%
+}
+
+% Quadro como flutuante próprio (mesmo padrão da Entrega 1)
+\newcommand{\quadroname}{Quadro}
+\newcommand{\listofquadrosname}{Lista de quadros}
+\newfloat[chapter]{quadro}{loq}{\quadroname}
+\newlistof{listofquadros}{loq}{\listofquadrosname}
+\newlistentry{quadro}{loq}{0}
+\setfloatadjustment{quadro}{\centering}
+\counterwithout{quadro}{chapter}
+\renewcommand{\cftquadroname}{\quadroname\space}
+\renewcommand*{\cftquadroaftersnum}{\hfill\textendash\hfill}
+
+% Figura: \fig[largura]{rótulo}{arquivo}{legenda}{fonte}
+\newcommand{\fig}[5][0.90]{%
+  \begin{figure}[!htbp]
+    \centering
+    \caption{#4}\label{fig:#2}
+    \includegraphics[width=#1\textwidth,height=0.40\textheight,keepaspectratio]{figuras/#3}
+    \fonte{#5}
+  \end{figure}\FloatBarrier}
+
+% Quadro padronizado de achado do teste (AT01 a AT06)
+\newcommand{\achadoteste}[8]{%
+  \begin{quadro}[!htbp]
+    \caption{#1 --- #2}\label{qua:#1}
+    \centering\footnotesize
+    \begin{tabularx}{\textwidth}{|P{2.8cm}|Y|}\hline
+      Comportamento & #3 \\\hline
+      Frequência    & #4 \\\hline
+      Evidência     & #5 \\\hline
+      Diagnóstico   & #6 \\\hline
+      Severidade    & #7 \\\hline
+      Recomendação  & #8 \\\hline
+    \end{tabularx}
+    \fonte{Elaborado pelos autores com base nas gravações e transcrições de P1 a P7 (2026).}
+  \end{quadro}\FloatBarrier}
+
+% ---------------------------------------------------------------------
+% Dados do trabalho
+% ---------------------------------------------------------------------
+\titulo{Teste de usabilidade e consolidação de achados acerca do fluxo de emissão da guia de ITBI no portal da Secretaria de Economia do DF}
+\autor{%
+  Karoline Rodrigues Costa\\
+  Leonardo Brito Gomes\\
+  Luiz Gustavo Silva Carvalho}
+\local{Brasília}
+\data{dez. 2026}
+\instituicao{%
+  Universidade do Distrito Federal -- UnDF
+  \par
+  Unidade Curricular de Engenharia de Usabilidade}
+\tipotrabalho{Relatório técnico}
+\preambulo{Relatório referente à entrega 3 do projeto da Unidade Curricular de
+Engenharia de Usabilidade, apresentado à Universidade do Distrito Federal como
+requisito de avaliação, sob orientação da Profa. Dra. Carolina Gonçalves Abreu.}
+
+\definecolor{blue}{RGB}{41,5,195}
+\makeatletter
+\hypersetup{
+  pdftitle={\@title},
+  pdfauthor={\@author},
+  pdfsubject={UCEngUs -- Entrega 3},
+  pdfcreator={LaTeX com abnTeX2},
+  pdfkeywords={usabilidade}{acessibilidade}{teste de usabilidade}{avaliação heurística}{SUS},
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  filecolor=magenta,
+  urlcolor=blue,
+  bookmarksdepth=4}
+\makeatother
+
+\renewcommand{\imprimircapa}{%
+  \begin{capa}%
+    \center
+    \IfFileExists{../../assets/marca/undf-vertical.pdf}{%
+      \includegraphics[width=4.5cm]{../../assets/marca/undf-vertical.pdf}\par}{%
+      \IfFileExists{undf-vertical.pdf}{\includegraphics[width=4.5cm]{undf-vertical.pdf}\par}{%
+        \textcolor{red}{[marca UnDF vertical, mínimo 4 cm]}\par}}
+    \vspace*{1cm}
+    \ABNTEXchapterfont\large\imprimirautor
+
+    \vfill
+    \begin{center}
+    \ABNTEXchapterfont\bfseries\LARGE\imprimirtitulo
+    \end{center}
+    \vfill
+
+    \large\imprimirlocal
+
+    \large\imprimirdata
+
+    \vspace*{1cm}
+  \end{capa}}
+
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0.2cm}
+
+\makeindex
+
+% =====================================================================
+\begin{document}
+\selectlanguage{brazilian}
+\frenchspacing
+
+\pretextual
+
+\imprimircapa
+\imprimirfolhaderosto
+
+\begin{resumo}
+Esse relatório mostra a avaliação do protótipo desenvolvido para o fluxo de solicitação da guia do Imposto sobre a Transmissão
+de Bens Imóveis (ITBI) no portal da Secretaria de Estado de Economia do Distrito
+Federal (SEEC-DF). Em continuidade ao diagnóstico da Entrega 1, combinamos a consolidação da
+inspeção por pares e o teste moderado de usabilidade com sete participantes
+externos à turma. Desse total seis pertencem à classe C1 (familiarizado com a
+web) e uma à classe C2 (eventual com baixo letramento digital) e
+sem recrutamento na classe C3. Na classe C1, todas as seis pessoas
+concluíram sem ajuda em menos de dois minutos e meio, com média de 92,08 na escala
+SUS; ainda assim pelo tamanho da amostra, alguns requisitos ficaram inconclusivos diante dos alvos planejados com limite unilateral de
+95\%. Na classe C2, a participante parou na tela de login do \texttt{gov.br} e no
+rodapé do formulário, tendo SUS de 20,0. Na verificação de
+acessibilidade, quatro requisitos resultaram conformes, um não conforme e sete não
+verificáveis no protótipo por falta de código HTML/ARIA executável. Por fim o backlog traz os achados da inspeção e do teste de modo a priorizar a
+remoção da barreira de entrada em C2, a revisão da consulta de protocolo e a
+simplificação do rodapé do formulário.
+
+Palavras-chave: usabilidade, acessibilidade, teste de usabilidade, avaliação
+heurística, System Usability Scale, serviço público digital.
+\end{resumo}
+
+\listoffigures*
+\cleardoublepage
+\listofquadros*
+\cleardoublepage
+\listoftables*
+\cleardoublepage
+
+\begin{siglas}
+  \item[AI]     Achado de inspeção por pares
+  \item[ARIA]   \textit{Accessible Rich Internet Applications}
+  \item[AT]     Achado de teste de usabilidade
+  \item[CEP]    Comitê de Ética em Pesquisa
+  \item[CNS]    Conselho Nacional de Saúde
+  \item[DOM]    \textit{Document Object Model}
+  \item[DSGov]  Design System do Governo Federal (Padrão Digital de Governo)
+  \item[HTA]    \textit{Hierarchical Task Analysis} (Análise Hierárquica de Tarefas)
+  \item[IC]     Intervalo de confiança
+  \item[ISO]    \textit{International Organization for Standardization}
+  \item[ITBI]   Imposto sobre a Transmissão de Bens Imóveis \textit{inter vivos}
+  \item[LI]     Limite inferior unilateral de confiança
+  \item[NVDA]   \textit{NonVisual Desktop Access}
+  \item[RA]     Requisito de acessibilidade
+  \item[RU]     Requisito de usabilidade
+  \item[SEEC]   Secretaria de Estado de Economia do Distrito Federal
+  \item[SUS]    \textit{System Usability Scale}
+  \item[UnDF]   Universidade do Distrito Federal
+  \item[WCAG]   \textit{Web Content Accessibility Guidelines}
+\end{siglas}
+
+\tableofcontents*
+\cleardoublepage
+
+\textual
+
+% =====================================================================
+\chapter{Introdução}\label{cap:introducao}
+% =====================================================================
+
+Este relatório mostra a avaliação do protótipo navegável feito pelo Grupo B na
+Entrega 2 para o fluxo de encontrar e abrir o formulário de emissão da guia do
+Imposto sobre a Transmissão de Bens Imóveis (ITBI) no portal da Secretaria de
+Estado de Economia do Distrito Federal (SEEC-DF). Dando sequência ao diagnóstico
+da Entrega 1 e ao protótpo de alta fidelidade criado na Entrega 2, que tem como base a ISO~9241-11:2018 \citenbrent{iso924111}{ISO}{}
+e a ISO~9241-210:2019 \citenbrent{iso9241210}{ISO}{}, essa etapa junta a consolidação da inspeção por pares (que é a avaliação
+heurística) e o teste moderado de usabilidade com participantes de fora da
+turma.
+
+A avaliação tem foco principalmente formativo, ou seja busca encontrar problemas
+recorrentes, entender suas causas e priorizar o que corrigir no backlog. Ao mesmo
+tempo, fazemos uma verificação somativa diante dos requisitos de usabilidade
+(RU01 a RU08) e de acessibilidade (RA01 a RA12) definidos na Entrega 1, de modo a manter os alvos originais e usando limites unilaterais de confiança de 95\%.
+
+Todas as gravações e transcrições estão na pasta
+\texttt{UCEngUs\_E3\_GrupoB}, e o consentimento dos participantes foi
+obtido de modo oral; o acesso está disponível em:
+\url{https://drive.google.com/drive/folders/1JicoqLLs-lBeaqESxEiNKlu4JDG2yYON?usp=sharing}.
+Os cálculos estatísticos estão na planilha \texttt{UCEngUs\_dados\_GrupoB.xlsx},
+e o mapeamento das colunas da Entrega 3 está na matriz
+\texttt{UCEngUs\_matriz\_GrupoB.xlsx}, ambos enviados no Moodle.
+
+% =====================================================================
+\chapter{Consolidação da inspeção por pares}\label{cap:inspecao}
+% =====================================================================
+
+\section{Fichas analisadas}
+
+Para a inspeção por pares do protótipo do Grupo B, recebemos e analisamos três
+fichas, junto com as gravações de
+percurso no Figma. Assim, a consolidação foi mapeada em ordem alfabética pelo nome do inspetor:
+
+\begin{itemize}
+  \item \textbf{I1:} André Rocha Vital (Grupo D);
+  \item \textbf{I2:} Gabriel Yacob Machado Rebouças (Grupo G);
+  \item \textbf{I3:} Raquel Pereira Barros Conceição (Grupo C).
+\end{itemize}
+
+Os nove registros individuais das fichas foram agrupados por tela e tipo de
+problema, resultando em sete achados consolidados (AI01 a AI07). Mantivemos na
+lista mesmo os problemas apontados por apenas um inspetor, o que ajuda a reduzir
+o efeito avaliador \citenbr{hertzum2001}. As notas de severidade seguem a escala
+de \citeonline{nielsen1994} (de 0 a 4), haja vista a frequência, impacto e
+persistência.
+
+\section{Achados consolidados}
+
+Os Quadros~\ref{qua:inspecao1} e~\ref{qua:inspecao2} mostram os sete achados da
+inspeção por pares, com a faixa de severidade dada, a nota final
+do grupo que representamos e a indicação de vínculo com o roteiro de teste.
+
+\begin{quadro}[!htbp]
+  \caption{Achados consolidados da inspeção por pares}\label{qua:inspecao1}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{1.0cm}|Y|P{2.4cm}|P{1.5cm}|P{1.6cm}|P{2.7cm}|}\hline
+    Código & Tela e problema & Heurística & Inspetores & Severidade & Pergunta de teste \\\hline
+    AI01 & Tela genérica ``Serviço não encontrado'' (fora de escopo, acessada a partir da Tela 01, Tela 06 ou Tela 06c): ao selecionar serviços não implementados (como IPVA) ou clicar em ``Consultar pedido'' no formulário ou na confirmação o protótipo redireciona para uma tela genérica com ``Serviço não encontrado'' e ``Voltar para o início''. A mensagem não informa o que falhou nem o motivo e obriga a voltar ao início perdendo o protocolo e volta a mostrar ``Entrar'' no cabeçalho mesmo com a usuária logada como ``Maria''. & H9. Reconhecer, diagnosticar e recuperar-se de erros; H3. Controle e liberdade; H1. Visibilidade do estado & I1, I2, I3 (3 de 3) & Faixa: 2 a 3. Grupo: 3 & Sim, pois origina sondagem pós-tarefa sobre o que o usuário espera ao consultar o protocolo após o registro e como reage a funções fora do fluxo principal. \\\hline
+    AI02 & Tela 01 / Tela 01a (Busca de serviços, campo vazio): ao clicar em ``Buscar'' com o campo ``O que você precisa fazer?'' vazio o protótipo mostra ``Termo não encontrado.'' (em vez da validação prevista na Tela 01a) e esconde o texto de apoio com exemplos. & H9. Reconhecer, diagnosticar e recuperar-se de erros & I2 (1 de 3) & Faixa: 2. Grupo: 2 & Não, pois o roteiro foca a descoberta direta sem exigir busca vazia; o vínculo incorreto no Figma foi encaminhado para correção direta. \\\hline
+    AI03 & Tela 05 (``Antes de começar'', peso tipográfico): os textos explicativos sobre o ITBI e a lista prévia de documentos usam traço tipográfico fino, o que pode prejudica a leitura para pessoas idosas ou com baixa visão. & H8. Design estético e minimalista & I3 (1 de 3) & Faixa: 1. Grupo: 1 & Sim, porque origina observação e pergunta pós-tarefa sobre clareza, legibilidade e suficiência das orientações antes do formulário. \\\hline
+    AI04 & Tela 06 (``Pedir a guia do ITBI'', excesso de botões no rodapé): abaixo de ``Registrar solicitação'', aparecem ``Imprimir'' e ``Cancelar'' com o mesmo estilo secundário seguidos pelo bloco ``Outras ações no Atendimento Virtual'' com mais quatro botões, sendo sete ações concorrentes no fim da tela. & H8. Design estético e minimalista; H5. Prevenção de erros & I2 (1 de 3) & Faixa: 2. Grupo: 2 & Sim, pois origina observação sobre como a pessoa identifica o botão principal de envio diante dos controles secundários (``Imprimir'' e ``Cancelar'') ao encerrar a tarefa. \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores a partir das fichas de inspeção I1, I2 e I3 (2026).}
+\end{quadro}\FloatBarrier
+
+\begin{quadro}[!htbp]
+  \caption{Achados consolidados da inspeção por pares}\label{qua:inspecao2}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{1.0cm}|Y|P{2.4cm}|P{1.5cm}|P{1.6cm}|P{2.7cm}|}\hline
+    Código & Tela e problema & Heurística & Inspetores & Severidade & Pergunta de teste \\\hline
+    AI05 & Tela 06 (``Pedir a guia do ITBI'', baixo destaque do aviso de obrigatoriedade): o aviso no início do formulário (``Todos os campos são obrigatórios, exceto os marcados como (opcional).'') tem pouco destaque visual e pode passar despercebido na leitura rápida. & H8. Design estético e minimalista; H10. Ajuda e documentação & I3 (1 de 3) & Faixa: 2. Grupo: 2 & Sim, pois origina observação durante a revisão do formulário sobre a percepção dos campos obrigatórios e opcionais. \\\hline
+    AI06 & Tela 06 (``Pedir a guia do ITBI'', truncamento do campo ``Assunto''): na versão mobile (largura de 360~px), o valor já selecionado no campo ``Assunto'' aparece cortado com reticências (``ITBI - imposto na compra de imóv...''), sem quebra de linha. & H1. Visibilidade do estado do sistema & I1 (1 de 3) & Faixa: 1. Grupo: 1 & Não, porque é um achado cosmético de baixo impacto, pois a sigla ``ITBI'' e o campo ``Tipo de atendimento'' mantem o contexto claro. \\\hline
+    AI07 & Tela 01 / Tela 02 (Retorno pelo botão Voltar nativo do Figma): após abrir a tela ``Serviço não encontrado'' a partir da tela inicial e clicar na seta de histórico do próprio Figma, o protótipo voltou para resultados de busca por ``IPVA'' escondendo o ITBI. & H3. Controle e liberdade do usuário & I1 (1 de 3) & Faixa: 2. Grupo: 0 (fora da faixa) & Não, pois é um artefato exclusivo do histórico de navegação do Figma, sem ocorrer no sistema real. \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores a partir das fichas de inspeção I1, I2 e I3 (2026).}
+\end{quadro}\FloatBarrier
+
+O nosso grupo atribuiu severidade~0
+ao achado AI07 porque o retorno incorreto acontece apenas ao clicar na seta de
+histórico da própria ferramenta Figma e não nos controles do protótipo (no
+sistema real, frequência, impacto e persistência seriam nulos).
+
+\section{Pontos fortes}
+
+Além dos problemas, os três inspetores apontaram na Parte~4 das fichas decisões
+do redesenho que funcionaram bem e devem ser mantidas, sendo essas:
+
+\begin{itemize}
+  \item Atalho direto em linguagem simples na Tela 01 (I1): colocar
+    ``Emitir guia do ITBI Imposto sobre a compra de imóvel (ITBI)'' em ``Mais
+    procurados'' evita que a pessoa precise lembrar siglas ou explorar menus
+    longos, atendendo à H6 (Reconhecimento em vez de recordação).
+  \item Pré-preenchimento de serviço e dados cadastrais na Tela 06 (I2):
+    abrir o formulário com Assunto, Tipo de atendimento e dados trazidos do
+    \texttt{gov.br} já preenchidos reduz digitação e erros de escolha, atendendo
+    à H5 (Prevenção de erros).
+  \item Diferenciação visual do botão de envio na Tela 06 (I3): o
+    destaque de cor em ``Registrar solicitação'' quanto aos botões secundários
+    deixa mais clara a ação final esperada, atendendo às heurísticas H4
+    (Consistência e padrões) e H5 (Prevenção de erros).
+\end{itemize}
+
+% =====================================================================
+\chapter{Descrição dos testes}\label{cap:testes}
+% =====================================================================
+
+\section{Objeto testado e limites do protótipo}
+
+O objeto testado pelos entrevistados por nós foi o protótipo de alta fidelidade montado no
+Figma com os \textit{tokens} e componentes do Padrão Digital de Governo
+\citenbrent{dsgov}{Brasil}{}:
+
+\begin{itemize}
+  \item Link:
+    \url{https://www.figma.com/proto/ObXREG7SsNPGVHg9CIqmD4/UCEngUs-E2-GrupoB---ITBI--DSGov-?node-id=9-52&p=f&t=0cXNN9CaWRXxBFB9-0&scaling=min-zoom&content-scaling=fixed&page-id=3%3A8&starting-point-node-id=9%3A52};
+  \item Data de referência: 03/12/2026.
+\end{itemize}
+
+É importante deixar claro que alguns limites do protótipo influenciaram a condução e o alcance do teste, como por exemplo:
+
+\begin{itemize}
+  \item Campos não editáveis e preenchimento simulado: os campos de texto
+    e seletores da Tela~06 não deixam digitação real; os dados cadastrais
+    (sendo a solicitante fictícia Maria da Silva Souza), a matrícula do imóvel e a
+    descrição do pedido já vêm preenchidos para viabilizar o fluxo. Por isso, o
+    teste mede descoberta, compreensão e decisão de navegação, e não velocidade
+    ou erros de digitação.
+  \item Consulta e serviços laterais fora de escopo: apenas o caminho do
+    ITBI funciona de ponta a ponta. Ações secundárias (como ``Consultar pedido''
+    na Tela~06c e outros tributos na Tela~01) não têm telas implementadas ou
+    levam à tela genérica ``Serviço não encontrado''.
+  \item Falta de código HTML/CSS/ARIA executável: como se trata de um
+    protótipo no Figma, critérios de acessibilidade que
+    dependem de teclado (\textit{Tab}), leitor de tela (NVDA) e refluxo dinâmico
+    em CSS a 320~px não podem ser testados funcionalmente nesta versão.
+  \item Uso em notebook com rolagem por \textit{trackpad}: todas as
+    sessões ocorreram presencialmente em notebook, o que requeriu rolagem com os dois
+    dedos nas telas longas (como a Tela~06).
+\end{itemize}
+
+\section{Plano de tarefas}
+
+O teste cobriu o fluxo completo da página inicial de serviços (Tela~01) até a
+confirmação do registro (Tela~06c), tendo dividido em três tarefas sequenciais
+(Quadro~\ref{qua:tarefas}), e depois a entrevista pós-tarefa focada nas
+perguntas vindas da inspeção por pares (AI01, AI03, AI04 e AI05).
+
+\begin{quadro}[!htbp]
+  \caption{Plano de tarefas do teste de usabilidade}\label{qua:tarefas}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{2.2cm}|Y|Y|P{2.0cm}|P{1.9cm}|P{2.0cm}|}\hline
+    Tarefa & Meta do usuário & Critério de sucesso & Limite de tempo & Requisitos associados & Verbalização \\\hline
+    T1. Descoberta do serviço & Você acabou de comprar um imóvel no Distrito Federal e precisa iniciar o pedido para pagar o imposto cobrado nessa compra. A partir desta página inicial, encontre o serviço correspondente. & Selecionar a opção de emissão da guia de ITBI (atalho principal, busca ou categoria de imóveis) e chegar à tela de acesso (Tela~04) sem intervenção do moderador. & 5~min (planejado) / 7~min (pior caso), somado a T2 & RU01 a RU06 & Voz alta (\textit{think-aloud}) \\\hline
+    T2. Autenticação e chegada ao formulário & Dê continuidade ao atendimento iniciado, verificando as orientações apresentadas até chegar ao formulário do pedido pronto para conferência. & Passar pela autenticação simulada (Tela~04) e pelas orientações prévias (Tela~05), chegando ao formulário com o imposto selecionado (Tela~06) sem ajuda. & 5~min (planejado) / 7~min (pior caso), acumulado desde T1 & RU01 a RU05 & Voz alta (\textit{think-aloud}) \\\hline
+    T3. Conferência, envio e sondagem pós-tarefa & Confira as informações do formulário simulado e conclua o envio até obter a tela de confirmação com o número de protocolo. Relate dúvidas sobre orientações, campos ou opções pós-registro. & Acionar o registro da solicitação (Tela~06) sem intervenção, chegar à confirmação do protocolo (Tela~06c) e responder às sondagens (AI01, AI03, AI04, AI05) e ao SUS. & Sem limite rígido (máx. 5~min adicionais) & RU07, RU08 (e AI01, AI03, AI04, AI05) & Voz alta + entrevista retrospectiva + SUS \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores (2026).}
+\end{quadro}\FloatBarrier
+
+Outros detalhes da execução em campo precisam
+ficar claros para a leitura dos resultados:
+
+\begin{enumerate}
+  \item Percurso contínuo: para não quebrar o ritmo do participante
+    entre telas ligadas entre si, T1, T2 e T3 foram feitas como uma jornada
+    contínua até a confirmação do protocolo.
+  \item Verbalização em tarefas cronometradas (RU04 e RU05): nas sete
+    sessões, o pensamento em voz alta (\textit{think-aloud}) foi mantido durante
+    todo o percurso, em vez de fazer T1 e T2 em silêncio como pede o protocolo
+    somativo estrito. Como falar em voz alta tende a aumentar o tempo de tarefa
+    \citenbr{ericsson1993}, os tempos observados em C1 são conservadores e, mesmo
+    assim, ficaram bem abaixo do limite de 5~minutos.
+  \item Menção ao termo ``ITBI'' no cenário: em todas as sessões, o
+    cenário lido mencionou o nome do imposto (``guia do ITBI''), coincidindo em
+    parte com o rótulo do atalho na Tela~01. Levamos isso em conta na análise da
+    descoberta, notando que mesmo com a sigla no cenário P5 entrou pela
+    categoria ``Imóveis'' (Tela~03) antes de escolher o serviço e P7 travou nas
+    etapas seguintes.
+\end{enumerate}
+
+Pela Resolução CNS n.\textsuperscript{o}~510/2016
+(art.~1.\textsuperscript{o}, parágrafo único, inciso~VIII)
+\citenbrent{cns510}{Brasil}{}, essa atividade de ensino dispensa registro no
+sistema CEP/Conep. Todos os participantes são maiores de 18~anos, deram
+consentimento oral antes da gravação e aparecem apenas por códigos (P1 a P7). O
+questionário SUS, na versão validada para o português do Brasil
+\citenbr{lourenco2022}, foi aplicado ao fim de cada sessão.
+
+\section{Participantes}
+
+Realizamos sete sessões presenciais válidas, cobrindo duas das três classes de
+contexto da Entrega~1: C1. familiarizado com a web ($n=6$: P1 a P6), C2.
+eventual com baixo letramento digital ($n=1$: P7) e não houve participantes na
+classe C3. acesso ou percepção restrita ($n=0$). A
+Tabela~\ref{tab:participantes} apresenta o perfil e o registro de cada sessão.
+
+\begin{table}[!htbp]
+  \caption{Participantes e sessões}\label{tab:participantes}
+  \centering\scriptsize
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabularx}{\textwidth}{|c|Y|P{1.65cm}|c|c|P{2.0cm}|P{2.0cm}|Y|}\hline
+    Cód. & Classe de contexto & Faixa etária & Modalidade & Data & Moderador & Observador & Arquivo da gravação \\\hline
+    P1 & C1. familiarizado com a web & 35--40 anos & Presencial & 03/12/2026 & Karoline Rodrigues Costa & Luiz Gustavo & \texttt{UCEngUs\_E3\_\allowbreak GrupoB\_P1.mp4} \\\hline
+    P2 & C1. familiarizado com a web & 40--45 anos ($\approx$43) & Presencial & 03/12/2026 & Karoline Costa & Luiz Gustavo & \texttt{UCEngUs\_E3\_\allowbreak GrupoB\_P2.mp4} \\\hline
+    P3 & C1. familiarizado com a web & 35--40 anos ($\approx$36) & Presencial & 03/12/2026 & Karoline Costa & Luiz Gustavo & \texttt{UCEngUs\_E3\_\allowbreak GrupoB\_P3.mp4} \\\hline
+    P4 & C1. familiarizado com a web & 48--52 anos ($\approx$50) & Presencial & 03/12/2026 & Karoline Costa & Luiz Gustavo & \texttt{UCEngUs\_E3\_\allowbreak GrupoB\_P4.mp4} \\\hline
+    P5 & C1. familiarizado com a web & 35--40 anos ($\approx$35) & Presencial & 03/12/2026 & Karoline Costa & Luiz Gustavo & \texttt{UCEngUs\_E3\_\allowbreak GrupoB\_P5.mp4} \\\hline
+    P6 & C1. familiarizado com a web & 45--50 anos ($\approx$47) & Presencial & 03/12/2026 & Karoline Costa & Luiz Gustavo & \texttt{UCEngUs\_E3\_\allowbreak GrupoB\_P6.mp4} \\\hline
+    P7 & C2. baixo letramento digital & 55 anos & Presencial & 14/12/2026 & Karoline Costa & --- & \texttt{UCEngUs\_E3\_\allowbreak GrupoB\_P7.mp4} \\\hline
+  \end{tabularx}
+  \fonte{Elaborada pelos autores (2026).}
+\end{table}\FloatBarrier
+
+% =====================================================================
+\chapter{Achados}\label{cap:achados}
+% =====================================================================
+
+\section{Requisitos de usabilidade}\label{sec:ru}
+
+A Tabela~\ref{tab:ru} mostra os resultados dos oito requisitos de usabilidade
+(RU01 a RU08) da Entrega~1, os quais foram calculados sobre os participantes de cada classe de
+contexto. Nas métricas de proporção (RU01 a RU06) usamos os limites unilaterais
+de 95\% de Clopper--Pearson \citenbr{clopper1934}; na satisfação (RU07 e RU08),
+os limites unilaterais de 95\% pela distribuição $t$ de Student. Então o veredito
+compara o intervalo com o alvo planejado da Entrega~1: \textit{Atende} quando o
+limite inferior $\ge$ alvo; \textit{Não atende} quando o limite superior $<$ alvo;
+\textit{Inconclusivo} quando o alvo fica dentro do intervalo (ou quando $n=1$ não
+permite calcular o intervalo de $t$); e \textit{Não verificado} quando $n=0$.
+
+\begin{table}[!htbp]
+  \caption{Verificação dos requisitos de usabilidade}\label{tab:ru}
+  \centering\scriptsize
+  \begin{tabularx}{\textwidth}{|P{0.8cm}|P{1.4cm}|Y|P{2.2cm}|P{0.6cm}|P{1.5cm}|P{1.1cm}|P{1.1cm}|P{1.5cm}|}\hline
+    ID & Classe & Métrica & Alvo (E1) & $n$ & Observado & LI (95\%) & LS (95\%) & Veredito \\\hline
+    RU01 & C1 & Proporção que chega ao formulário com Assunto = ITBI sem ajuda & Planejado: $\ge 80\%$ (pior caso: $\ge 60\%$) & 6 & 100,0\% (6 de 6) & 60,7\% & 100,0\% & Inconclusivo \\\hline
+    RU02 & C2 & Proporção que chega ao formulário com Assunto = ITBI sem ajuda & Planejado: $\ge 80\%$ (pior caso: $\ge 60\%$) & 1 & 0,0\% (0 de 1) & 0,0\% & 95,0\% & Inconclusivo \\\hline
+    RU03 & C3 & Proporção que, em celular ($\le 412$~px), chega ao formulário sem ajuda & Planejado: $\ge 80\%$ (pior caso: $\ge 60\%$) & 0 & --- & --- & --- & Não verificado \\\hline
+    RU04 & C1 & Proporção que conclui até o formulário em até 5~min (pior caso: 7~min) & Planejado: $\ge 80\%$ em $\le 5$~min (pior caso: $\ge 60\%$ em $\le 7$~min) & 6 & 100,0\% (6 de 6)* & 60,7\% & 100,0\% & Inconclusivo \\\hline
+    RU05 & C2 & Proporção que conclui sem ajuda até o formulário em até 5~min & Planejado: $\ge 80\%$ em $\le 5$~min (pior caso: $\ge 60\%$ em $\le 7$~min) & 1 & 0,0\% (0 de 1) & 0,0\% & 95,0\% & Inconclusivo \\\hline
+    RU06 & C2 & Proporção com no máximo 1 erro de rota (HTA 1.1--1.3 e 2.1) & Planejado: $\ge 80\%$ com $\le 1$ erro (pior caso: $\ge 60\%$ com $\le 2$) & 1 & 100,0\% (1 de 1) & 5,0\% & 100,0\% & Inconclusivo \\\hline
+    RU07 & C1 & Escore médio do SUS após a tarefa & Planejado: $\ge 87{,}5$ (pior caso: LI~95\% $\ge 68$) & 6 & 92,08 & 86,50 & 97,67 & Inconclusivo \\\hline
+    RU08 & C2 & Escore médio do SUS após a tarefa & Planejado: $\ge 87{,}5$ (pior caso: LI~95\% $\ge 68$) & 1 & 20,00 & --- ($n=1$) & --- ($n=1$) & Inconclusivo \\\hline
+  \end{tabularx}
+  \fonte{Elaborada pelos autores com base na planilha \texttt{UCEngUs\_dados\_GrupoB.xlsx} (2026).}
+\end{table}\FloatBarrier
+
+Em RU04, os tempos foram estimados pelos marcadores \texttt{[mm:ss]} das transcrições, então mesmo contando a jornada até a Tela~06c com pensamento em voz alta todos os 6 participantes de C1 concluíram entre 1~min~09~s e 2~min~10~s (média geométrica aproximada de 92,2~s; IC unilateral 95\% de 75,0~s a 113,2~s), abaixo da metade do limite de 5~min (300~s). Em RU06, P7 clicou em ``Emitir guia do ITBI'' na Tela~01 (0 erros de rota); o bloqueio aconteceu na Tela~04 e na Tela~06. Mesmo contando o travamento em 2.1 como falha (0 de 1; IC 0,0\%--95,0\%), o veredito continuaria \textit{Inconclusivo}.
+
+Na lasse C1 (RU01, RU04, RU07), o resultado foi muito bom mas ainda
+inconclusivo do ponto de vista estatístico dado o alvo planejado. Todas as
+seis pessoas concluíram sem ajuda em menos de dois minutos e meio, com SUS médio de 92,08. Mesmo assim, dizer ``meta atingida'' seria
+um erro; em Clopper--Pearson, comprovar uma proporção $\ge 80\%$ a 95\%
+unilateral exige ao menos 14 sucessos em 14 participantes ($\text{LI} = 80{,}7\%$).
+Com $n=6$, o limite inferior de 60,7\% em RU01 e RU04 passa do pior caso
+aceitável ($\ge 60\%$) da Entrega~1, e o limite inferior do SUS em RU07 (86,50)
+passa com folga do pior caso ($\ge 68$), ficando só 1,0~ponto abaixo do alvo
+planejado (87,5).
+
+Na classe C2 (RU02, RU05, RU06, RU08), o veredito fica inconclusivo só
+pelo tamanho da amostra ($n=1$ gera intervalos de 0,0\% a 95,0\% ou impede o
+cálculo de $t$) mas o sinal qualitativo é grave. A sessão de P7 mostrou
+bloqueios diretos à conclusão sem ajuda, recusa diante do login \texttt{gov.br}, necessidade de explicação sobre o formulário pré-preenchido e a rolagem, sensação de excesso de campos, confusão entre ``Imprimir''
+e o envio final e SUS de 20,0 (Nota F). Logo, o \textit{Inconclusivo} em
+C2 não significa aprovação, pois aponta a necessidade de redesenhar esses pontos
+para esse público (AT01 e AT02) antes de testar com mais pessoas.
+
+Na classe C3 (RU03), como todas as sessões foram presenciais em
+computador e sem participantes de celular ($\le 412$~px) ou tecnologia assistiva,
+o requisito segue \textit{Não verificado} e fica para o recrutamento das próximas entrevistas.
+
+\section{Requisitos de acessibilidade}\label{sec:ra}
+
+Verificamos o protótipo no Figma dinate dos doze critérios da WCAG~2.2
+\citenbrent{wcag22}{W3C}{} (níveis A e AA) definidos na Entrega~1. Como o
+protótipo não tem código HTML/CSS/ARIA executável os sete critérios que dependem
+de árvore de acessibilidade, navegação real por teclado (\textit{Tab}), leitor de
+tela (NVDA) ou refluxo responsivo no navegador foram classificados como
+\textit{Não verificável no protótipo}. Os outros cinco critérios foram inspecionados nas telas. Os resultados
+estão nos Quadros~\ref{qua:ra1-e3} e~\ref{qua:ra2-e3} e as capturas nas
+Figuras~\ref{fig:a1} a~\ref{fig:a12}.
+
+\begin{quadro}[!htbp]
+  \caption{Verificação dos requisitos de acessibilidade}\label{qua:ra1-e3}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{0.9cm}|P{2.8cm}|P{2.2cm}|P{2.4cm}|Y|}\hline
+    ID & Critério WCAG 2.2 (nível) & Resultado & Evidência & Ferramenta / procedimento usado \\\hline
+    RA01 & 1.3.1 Informações e relações (A) & Não verificável no protótipo & Fig.~\ref{fig:a1} (Telas 01 e 06, sem DOM) & Inspeção estrutural no Figma: hierarquia visual definida (D1/D5), mas semântica programática (\texttt{<nav>}, \texttt{<label>}, \texttt{aria-required}) demanda HTML/NVDA. \\\hline
+    RA02 & 1.4.3 Contraste mínimo (AA) & Conforme & Fig.~\ref{fig:a2} (tokens DSGov nas Telas 01, 05 e alertas) & Conferência dos tokens no Figma e WebAIM Contrast Checker: \texttt{\#333333} (12,63:1), \texttt{\#555555} (7,46:1), \texttt{\#1351B4} (7,33:1), \texttt{\#E52207} (4,60:1) e \texttt{\#FFFFFF} sobre \texttt{\#071D41} (16,65:1), todos $\ge 4{,}5$:1. \\\hline
+    RA03 & 1.4.11 Contraste não textual (AA) & Conforme & Fig.~\ref{fig:a3} (bordas, erro e foco nos campos e Tela 06b) & Conferência dos tokens no Figma e WebAIM Contrast Checker: borda \texttt{\#888888} (3,54:1), foco \texttt{\#C2850C} (3,16:1) e erro sobre \texttt{\#FDE0DB} (3,69:1), todos $\ge 3$:1. \\\hline
+    RA04 & 1.4.10 Refluxo a 320 CSS~px (AA) & Não verificável no protótipo & Fig.~\ref{fig:a4} (frame mobile fixo de 360~px na Tela 06) & Inspeção no Figma: layout em coluna única no frame fixo de 360~px sem simulação CSS a 320~px; nota-se o corte do campo Assunto em 360~px (AI06). \\\hline
+    RA05 & 2.1.1 Teclado (A) & Não verificável no protótipo & Fig.~\ref{fig:a5} (Tela 01 sem menu \textit{hover}) & Inspeção de interatividade no Figma: menus que dependiam de \textit{hover} foram removidos (D1), mas a operação completa por teclado exige código web. \\\hline
+    RA06 & 2.4.7 Foco visível (AA) & Não verificável no protótipo & Fig.~\ref{fig:a6} (estados de foco DSGov \texttt{\#C2850C}) & Inspeção de tokens no Figma: contorno de foco especificado visualmente (3,16:1), mas o foco dinâmico por \textit{Tab} não roda no Figma. \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores com base em W3C (2023) e inspeção do protótipo (2026).}
+\end{quadro}\FloatBarrier
+
+\begin{quadro}[!htbp]
+  \caption{Verificação dos requisitos de acessibilidade}\label{qua:ra2-e3}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{0.9cm}|P{2.8cm}|P{2.2cm}|P{2.4cm}|Y|}\hline
+    ID & Critério WCAG 2.2 (nível) & Resultado & Evidência & Ferramenta / procedimento usado \\\hline
+    RA07 & 2.5.8 Tamanho do alvo mínimo (AA) & Conforme & Fig.~\ref{fig:a7} (altura de 40~px nos botões e itens) & Medição no painel Inspect/Design do Figma: botões, campos e itens clicáveis têm altura de 40~px, acima do mínimo de $24\times 24$~CSS~px. \\\hline
+    RA08 & 3.2.4 Identificação consistente (AA) & Não conforme & Fig.~\ref{fig:a8} (cabeçalho ``Maria'' na Tela 06c vs. ``Entrar'' na tela de erro) & Inspeção comparativa: apesar das Telas 01 a 06c manterem o cabeçalho DSGov único, a tela ``Serviço não encontrado'' (AI01) troca ``Maria'' por ``Entrar'', de modo a quebrar a consistência do estado logado. \\\hline
+    RA09 & 3.3.2 Rótulos ou instruções (A) & Conforme (com melhoria recomendada) & Fig.~\ref{fig:a9} (campos rotulados, ``(opcional)'' e erros na Tela 06/06b) & Inspeção visual das Telas 01, 05, 06 e 06b: todos os campos têm rótulo visível, marcação ``(opcional)'' e exemplos. Importante reforçar o aviso de obrigatoriedade (AI05) e o apoio em Descrição (AT03). \\\hline
+    RA10 & 4.1.2 Nome, função e valor (A) & Não verificável no protótipo & Fig.~\ref{fig:a10} (listas em texto real e \texttt{br-textarea}) & Inspeção estrutural no Figma: cartões em imagem deram lugar a texto real (D3) e ícones sem rótulo foram removidos (D5), mas atributos ARIA exigem implementação web e teste com NVDA. \\\hline
+    RA11 & 2.1.2 Sem armadilha de teclado (A) & Não verificável no protótipo & Fig.~\ref{fig:a11} (campo Descrição com instrução de \textit{Tab}) & Inspeção no Figma: a troca do editor está especificada (D5), mas garantir a ausência de armadilha de teclado só é possível com um código executável. \\\hline
+    RA12 & 2.4.3 Ordem do foco (A) & Não verificável no protótipo & Fig.~\ref{fig:a12} (especificação linear e ordem de foco da Tela 01) & Inspeção no Figma: o layout linear define uma sequência lógica mas a ordem real de foco no DOM depende da implementação web. \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores com base em W3C (2023) e inspeção do protótipo (2026).}
+\end{quadro}\FloatBarrier
+
+As Figuras~\ref{fig:a1} a~\ref{fig:a12} trazem as evidências visuais tiradas do
+protótipo no Figma para cada critério verificado.
+
+\fig[0.88]{a1}{fig_a1.png}{Evidência RA01 (1.3.1): estrutura visual da Tela 01 e da Tela 06 no protótipo sem árvore DOM executável}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.88]{a2}{fig_a2.png}{Evidência RA02 (1.4.3): aplicação dos tokens cromáticos DSGov nas Telas 01 e 05 e nos alertas de sistema}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.88]{a3}{fig_a3.png}{Evidência RA03 (1.4.11): contraste não textual das bordas de campos, estados de foco e alertas de erro na biblioteca DSGov e Tela 06b}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.65]{a4}{fig_a4.png}{Evidência RA04 (1.4.10): frame mobile fixo de 360~px da Tela 06, evidenciando também o truncamento do campo ``Assunto'' (AI06)}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.88]{a5}{fig_a5.png}{Evidência RA05 (2.1.1): Tela 01 com eliminação de menus retráteis dependentes de \textit{hover}}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.88]{a6}{fig_a6.png}{Evidência RA06 (2.4.7): especificação visual do contorno de foco (\texttt{\#C2850C}) nos componentes de formulário DSGov}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.75]{a7}{fig_a7.png}{Evidência RA07 (2.5.8): componentes de botão e controles com altura de 40~px}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.92]{a8}{fig_a8.png}{Evidência RA08 (3.2.4, Não conforme): comparação entre o cabeçalho autenticado ``Maria'' na Tela 06c e o retorno a ``Entrar'' na tela ``Serviço não encontrado'' (AI01)}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.85]{a9}{fig_a9.png}{Evidência RA09 (3.3.2): rótulos visíveis, marcação textual ``(opcional)'' e mensagens corretivas na Tela 06 e Tela 06b}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.85]{a10}{fig_a10.png}{Evidência RA10 (4.1.2): listas em texto real (substituindo cartões em imagem) e componente \texttt{br-textarea} simplificado}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.80]{a11}{fig_a11.png}{Evidência RA11 (2.1.2): campo ``Descrição do pedido'' simplificado com instrução ``Use Tab para sair do editor''}{Protótipo do Grupo B no Figma (2026).}
+\fig[0.75]{a12}{fig_a12.png}{Evidência RA12 (2.4.3): especificação linear da ordem de foco prevista no wireframe anotado da Tela 01}{Protótipo do Grupo B no Figma (2026).}
+
+\section{System Usability Scale (SUS)}\label{sec:sus}
+
+A satisfação foi medida apenas pela escala SUS
+\citenbrdois{brooke1996}{lourenco2022}. Os escores individuais dos sete
+participantes (detalhados item a item na planilha
+\texttt{UCEngUs\_dados\_GrupoB.xlsx}) foram: P1~=~92,5; P2~=~95,0; P3~=~80,0;
+P4~=~100,0; P5~=~90,0; P6~=~95,0; e P7~=~20,0. A Tabela~\ref{tab:sus} mostra os
+valores descritivos, os limites unilaterais de 95\% e a nota na escala de
+\citeonline{lewis2018}.
+
+\begin{table}[!htbp]
+  \caption{Resultados da System Usability Scale (SUS) por recorte amostral}\label{tab:sus}
+  \centering\scriptsize
+  \begin{tabularx}{\textwidth}{|P{2.2cm}|P{0.6cm}|P{1.1cm}|P{1.2cm}|P{1.2cm}|P{1.4cm}|P{1.4cm}|P{2.0cm}|Y|}\hline
+    Recorte amostral & $n$ & Média & Mediana & Desvio-padrão ($s$) & LI unilateral (95\%) & LS unilateral (95\%) & Nota \citenbr{lewis2018} & Faixa de percentil \\\hline
+    Geral (P1 a P7) & 7 & 81,79 & 92,50 & 27,94 & 61,26 & 100,00* & A (80,8 a 84,0) & 90 a 95 \\\hline
+    Classe C1 (P1 a P6) & 6 & 92,08 & 93,75 & 6,79 & 86,50 & 97,67 & A+ (84,1 a 100) & 96 a 100 \\\hline
+    Classe C2 (P7) & 1 & 20,00 & 20,00 & --- & --- ($n=1$) & --- ($n=1$) & F (0 a 51,6) & 0 a 14 \\\hline
+  \end{tabularx}
+  \fonte{Elaborada pelos autores com base na planilha \texttt{UCEngUs\_dados\_GrupoB.xlsx} e em \citeonline{lewis2018}.}
+\end{table}\FloatBarrier
+
+A média geral de 81,79 evidencia o protótipo como tendo Nota~A de \citeonline{lewis2018},
+acima da referência histórica de 68. Porém o desvio-padrão alto ($s=27{,}94$) e
+a diferença de 10,7~pontos entre média (81,79) e mediana (92,50) mostram uma
+divisão entre os perfis. Em C1, a satisfação foi alta e consistente (92,08,
+Nota~A+, $s=6{,}79$), indicando que simplificar o caminho e usar o DSGov resolveu
+os gargalos de descoberta para quem já tem familiaridade com a web. Já o escore
+20,0 (Nota~F) de P7 (C2) reflete os bloqueios no login \texttt{gov.br}, a
+dificuldade de rolar a tela e a sensação de excesso de campos no formulário, com
+nota máxima de penalização em complexidade (Item~2~=~5), necessidade de apoio
+técnico (Item~4~=~5), frequência de uso (Item~1~=~1) e segurança percebida
+(Item~9~=~1). Mesmo em C1, o Item~2 (complexidade desnecessária) recebeu nota
+neutra (3) de P3 e P6, mostrando que ainda há espaço para enxugar o formulário.
+
+\section{Achados do teste}\label{sec:achados-teste}
+
+Os seis achados a seguir (AT01 a AT06) unem os padrões observados nas sete
+sessões presenciais.
+
+\achadoteste{AT01}{Barreira e rejeição à autenticação obrigatória via \texttt{gov.br} em baixo letramento digital (Tela 04)}%
+  {Ao clicar em ``Emitir guia do ITBI'' na página inicial e cair na tela ``Entrar com gov.br'', o participante de baixo letramento digital parou, disse que não tinha nem queria criar senha do \texttt{gov.br} e só seguiu depois que a moderadora explicou tratar-se de uma simulação. Um participante de C1 também demonstrou irritação prévia com a exigência do \texttt{gov.br}.}%
+  {2 de 7 participantes (bloqueio total em 1 de 1 da C2; reação negativa sem bloqueio em 1 de 6 da C1).}%
+  {P7, 00:51: ``eu não tenho entrar com a senha do gov.br, tudo que a gente vai fazer tem que ter senha de gov.br, eu não tenho como criar senha do gov.br que eu não quero criar.'' P7, 02:52: ``tudo que você vai fazer agora tem que ter senha de gov.br e eu detesto esse negócio de senha de gov.br, não gosto.'' P6, 01:04: ``entrar com gov.br vai ser um parto...''}%
+  {Golfo de execução \citenbr{norman2013}, H3 (Controle e liberdade do usuário) e H10 (Ajuda e documentação) \citenbr{nielsen1994}. Pedir login \texttt{gov.br} logo de início, antes mesmo de mostrar o que o serviço exige ou oferecer rotas alternativas, pode levar à desistência imediata no público de C2.}%
+  {4 (Catástrofe), frequência crítica na classe afetada (100\% de C2 testada), impacto máximo (bloqueio total sem ajuda) e persistência alta em cada acesso ao portal.}%
+  {Trazer a tela ``Antes de começar'' (explicação do serviço e documentos) para antes do login e incluir na Tela~04 um bloco visível com alternativa assistida (``Não tem ou não usa conta gov.br? Veja como pedir pelo 156 ou atendimento presencial'').}
+
+\achadoteste{AT02}{Sobrecarga percebida no formulário e confusão entre ``Imprimir'' e ``Registrar solicitação'' no rodapé (Tela 06)}%
+  {Na Tela~06, o participante de C2 relatou cansaço e estranhamento com a quantidade de campos, teve dificuldade para rolar a página até o fim e, ao chegar ao rodapé, ficou em dúvida sobre qual botão concluía o pedido, perguntando se devia clicar em ``Imprimir'' até receber dica da moderadora. Um participante de C1 também leu primeiro o botão ``Imprimir'' antes de corrigir e escolher ``Registrar solicitação''.}%
+  {2 de 7 participantes (P6, P7).}%
+  {P7, 02:52: ``Tinha que ter só um local para você colocar só os dados do imóvel, preencher só o seu nome e colocar só o número da matrícula do imóvel e já emitir, não precisava preencher tanta coisa.'' P7, 04:06: ``Eu não sei nem como é que faz aqui, como é que faz aqui para poder chegar nesses aí. É chegar aqui e colocar imprimir?'' P6, 02:48: ``Aí tem a opção de imprimir e uma outra opção de... Perdão, antes é registrar solicitação para efetivar todos os dados que foram feitos e imprimir.''}%
+  {H8 (Design estético e minimalista), H5 (Prevenção de erros) \citenbr{nielsen1994} e Lei de Hick--Hyman \citenbr{hick1952}. Confirma na prática o achado AI04 da inspeção de que juntar sete botões no fim de um formulário longo tira o foco da ação principal e aumenta a carga cognitiva, sobretudo em C2.}%
+  {3 (Maior), frequência moderada (2 de 7), impacto alto (impediu conclusão sem ajuda em P7 e gerou hesitação em P6) e persistência moderada a alta até que a pessoa entenda a função de cada botão.}%
+  {Dividir a Tela~06 em etapas curtas (ou recolher os dados vindos do \texttt{gov.br} em um cartão-resumo), deixar ``Registrar solicitação'' como única ação em destaque no rodapé e mover ``Imprimir'' para a tela de confirmação (Tela~06c), tirando as demais ações do Atendimento Virtual da área de envio.}
+
+\achadoteste{AT03}{Dúvida sobre a necessidade e o conteúdo esperado no campo ``Descrição do pedido'' (Tela 06)}%
+  {Participantes pausaram no campo aberto ``Descrição do pedido'' perguntando por que precisavam descrever o pedido manualmente se o tipo de atendimento (``Emitir guia do ITBI'') já estava escolhido ou ficando inseguros sobre que dados técnicos ou fiscais deveriam escrever ali.}%
+  {2 de 7 participantes (P2, P6).}%
+  {P2, parte 1, 01:55: ``Na descrição do pedido, se é da finalidade de emitir guia do ITBI eu preciso descrever o que eu quero já não está [definido]?'' P2, parte 2, 00:02: ``A única questão que eu coloquei é aquele campo de descrição, né? Se eu já tenho um objetivo específico, eu preciso descrever.'' P6, 03:53--04:33: ``Eu preciso escrever o meu pedido, mas o que é importante no ITBI? [...] Alguma informação, a gente não sabe se é preciso ou se não é preciso.''}%
+  {H10 (Ajuda e documentação), H2 (Correspondência com o mundo real) \citenbr{nielsen1994} e WCAG 3.3.2 (Rótulos ou instruções) \citenbrent{wcag22}{W3C}{}. Um campo aberto sem orientação clara sobre o que preencher joga para o cidadão o trabalho de adivinhar ou pesquisar fora o que a Receita espera.}%
+  {2 (Menor), frequência moderada (2 de 7), impacto moderado (causa insegurança e risco de envio incompleto no sistema real, sem travar o fluxo) e persistência moderada em usuários eventuais.}%
+  {Tornar ``Descrição do pedido'' explicitamente opcional (ou trocá-lo por campos objetivos, como valor da compra e observações) e colocar um texto fixo de orientação com exemplo logo abaixo do rótulo.}
+
+\achadoteste{AT04}{Quebra de expectativa pós-envio: tentativa frustrada de consultar o pedido e busca por download imediato da guia (Tela 06c)}%
+  {Ao chegar à tela ``Pedido registrado'', a maioria dos participantes de C1 tentou clicar em ``Consultar pedido'' para conferir o protocolo (esbarrando em botão fora de escopo) ou questionou por que não havia um botão imediato para baixar a guia de pagamento.}%
+  {4 de 7 participantes (P1, P3, P4, P5).}%
+  {P1, 02:55: ``Eu não consigo consultar o meu pedido. [...] Mas não tinha que gerar um baixa sua guia, qualquer coisa parecida?'' P3, 02:14: ``Citar [Consultar] o pedido.'' P4, 02:51: ``Posso consultar o pedido aqui?'' P5, parte 1, 02:39--02:43: ``aí aqui eu consigo consultar pedido se eu quiser [...] ter certeza que deu certo que normalmente eu faço depois eu consulto para ter com certeza.''}%
+  {H1 (Visibilidade do estado do sistema), H2 (Correspondência com o mundo real) e H9 (Reconhecer, diagnosticar e recuperar-se de erros) \citenbr{nielsen1994}. Confirma o achado unânime AI01 da inspeção de que o verbo ``Emitir guia'' passa a ideia de boleto na hora e não poder consultar o pedido quebra a checagem de segurança que a pessoa faz depois de enviar uma solicitação tributária.}%
+  {3 (Maior), frequência alta (4 de 7), impacto alto na confiança do usuário sobre o andamento do pedido e persistência alta em qualquer primeiro uso.}%
+  {Alinhar o texto do fluxo ao processo real da SEEC (``Solicitar emissão da guia do ITBI'', com linha do tempo clara na Tela~05 e na Tela~06c: pedido registrado $\rightarrow$ análise da Receita $\rightarrow$ envio da guia por e-mail) e implementar uma tela funcional de consulta de protocolo, removendo ``Serviço não encontrado'' (AI01) e corrigindo o cabeçalho (RA08).}
+
+\achadoteste{AT05}{Salto das orientações prévias (Tela 05), baixa percepção do aviso de opcionais e risco de envio automático de dados pré-preenchidos (Tela 06)}%
+  {Participantes experientes clicaram direto em ``Começar'' na Tela~05 sem ler a lista de documentos. Já na Tela~06, um participante demorou a achar quais campos eram opcionais ao ler o aviso no topo e alertou que quem está no ``piloto automático'' pode confirmar e-mails ou dados antigos vindos do \texttt{gov.br} sem conferir.}%
+  {2 de 7 participantes (P1, P4).}%
+  {P1, 01:56: ``lá embaixo a gente não quer ler o texto, eu clique[i] em começar.'' P4, 01:01: ``Como eu não vou ler [...] Finge que eu não li. Vou direto no automático.'' P4, 01:25--01:30: ``Todos os campos... Os marcados como opcional. Quais que são opcionais? Não tem nenhum marcado?'' P4, 03:54: ``Se você vem pré-preenchendo, você vai deixar só um tique pra ver se o cara concorda. Porque aí vai incomodar ele de pelo menos um clique ele vai fazer.''}%
+  {H5 (Prevenção de erros), H8 (Design estético e minimalista) e H10 (Ajuda e documentação) \citenbr{nielsen1994}. Liga-se aos achados AI03 (fonte fina na Tela~05) e AI05 (pouco destaque no aviso de obrigatoriedade na Tela~06).}%
+  {2 (Menor), frequência moderada (2 de 7), impacto moderado (risco de enviar a guia para um e-mail antigo ou faltar documento na hora do anexo) e persistência baixa a moderada.}%
+  {Aumentar o peso da fonte e organizar a Tela~05 como um \textit{checklist} curto com ícones (AI03), destacar o aviso de campos opcionais na Tela~06 (AI05) e colocar uma caixa de confirmação antes do envio (``Confirmo que meu e-mail e meus dados cadastrais estão atualizados'').}
+
+\achadoteste{AT06}{Ambiguidade entre campos pré-preenchidos pelo sistema e campos que exigem ação do cidadão (Tela 06)}%
+  {Ao abrir a Tela~06, quatro participantes pausaram para perguntar ou confirmar se os campos de serviço, identificação e dados do imóvel já vinham preenchidos ou se precisavam escolher opções e digitar tudo.}%
+  {4 de 7 participantes (P1, P4, P5, P7).}%
+  {P1, 02:15: ``Preenchido ou já estão preenchidos?'' P4, 01:30: ``Aqui está pré-preenchido. Ah, só para facilitar, né?'' P5, parte 1, 01:57: ``O tipo de atendimento tem como opção de escolha ou preenchida. Aqui não sei se já está, existiriam outras opções.'' P7, 01:40: ``Tem que ter o nome da matrícula aqui. Não é pra preencher isso aqui tudo?''}%
+  {H1 (Visibilidade do estado do sistema) \citenbr{nielsen1994} e Significantes \citenbr{norman2013}. Parte da dúvida vem da simulação no Figma, mas mostrar dados vindos do \texttt{gov.br} e campos editáveis com o mesmo visual dificulta diferenciar de imediato o que é só conferência do que exige preenchimento.}%
+  {2 (Menor), frequência alta (4 de 7), impacto baixo em C1 (esclarecido rápido), mas agravando a sensação de sobrecarga em C2 (P7).}%
+  {Mostrar os dados trazidos do \texttt{gov.br} e o serviço escolhido em um bloco-resumo somente leitura com botão discreto ``Alterar'', deixando campos editáveis apenas para o que o usuário precisa informar (matrícula, anexo e observações opcionais).}
+
+\section{Backlog}\label{sec:backlog}
+
+Os Quadros~\ref{qua:backlog1} e~\ref{qua:backlog2} juntam todos os achados da
+inspeção por pares (AI01 a AI07) e dos testes (AT01 a AT06), indicando de onde
+cada item veio, sua severidade final, os requisitos ligados a ele e a decisão do
+grupo. Todos os itens de severidade~3 e~4 e o requisito de acessibilidade
+\textit{Não conforme} (RA08) trazem a justificativa.
+
+\begin{quadro}[!htbp]
+  \caption{Backlog, itens de prioridade crítica e alta}\label{qua:backlog1}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{1.5cm}|Y|P{1.7cm}|P{0.7cm}|P{1.7cm}|Y|}\hline
+    Código & Descrição sintetizada & Relação entre fontes & Sev. & Requisitos afetados & Decisão do grupo \\\hline
+    AT01 & Barreira e rejeição à autenticação obrigatória via \texttt{gov.br} em C2 antes de orientações/rotas assistidas (Tela~04). & Só teste & 4 & RU02, RU05, RU08 & Corrigir na próxima versão. Justificativa: severidade~4 (catastrófica); travou por completo a única participante de C2 (0 de 1 sem ajuda; SUS 20,0). Antecipar a Tela~05 e oferecer rota assistida (156/presencial) é necessário para viabilizar o acesso desse perfil. \\\hline
+    AI01 $\cdot$ AT04 & Tela genérica ``Serviço não encontrado'' com quebra do cabeçalho autenticado (RA08), falta de tela de consulta de protocolo e expectativa frustrada de download imediato da guia (Telas~01, 06 e 06c). & Inspeção e teste & 3 & RU07, RU08, RA08 & Corrigir na próxima versão. Justificativa: severidade~3 e único critério de acessibilidade não conforme (RA08), apontado por 3 de 3 inspetores e confirmado por 4 de 7 participantes. Implementar consulta básica de protocolo, corrigir o cabeçalho e deixar claro o envio por e-mail resolve a principal quebra de confiança após o envio. \\\hline
+    AI04 $\cdot$ AT02 & Excesso de botões concorrentes no rodapé da Tela~06, confusão entre ``Imprimir'' e ``Registrar solicitação'' e sobrecarga percebida no formulário. & Inspeção e teste & 3 & RU02, RU05, RU08 & Corrigir na próxima versão. Justificativa: severidade~3, previsto na inspeção (AI04) e confirmado como causa de hesitação em C1 (P6) e bloqueio final em C2 (P7). Deixar apenas a ação principal no rodapé e recolher dados do \texttt{gov.br} reduz carga cognitiva e erros no envio. \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores (2026).}
+\end{quadro}\FloatBarrier
+
+\begin{quadro}[!htbp]
+  \caption{Backlog, itens de severidade média, cosmética e descartados (0 a 2)}\label{qua:backlog2}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{1.5cm}|Y|P{1.7cm}|P{0.7cm}|P{1.7cm}|Y|}\hline
+    Código & Descrição sintetizada & Relação entre fontes & Sev. & Requisitos afetados & Decisão do grupo \\\hline
+    AT03 & Dúvida sobre a necessidade e o conteúdo técnico esperado no campo ``Descrição do pedido'' (Tela~06). & Só teste & 2 & RU07, RU08, RA09 & Corrigir na próxima versão. Tornar o campo opcional com texto de apoio e exemplo prático evita abandono e buscas externas no sistema real. \\\hline
+    AI03 $\cdot$ AI05 $\cdot$ AT05 & Peso tipográfico fino na Tela~05, salto das orientações prévias, baixo destaque do aviso de opcionais e risco de envio automático de dados do \texttt{gov.br} sem conferência (Telas~05 e 06). & Inspeção e teste & 2 & RU02, RU07, RU08, RA09 & Corrigir na próxima versão. Ajustes simples (peso da fonte, destaque do aviso e confirmação dos dados) com bom ganho na prevenção de erros (H5). \\\hline
+    AT06 & Ambiguidade visual entre campos pré-preenchidos automaticamente e campos editáveis pelo cidadão (Tela~06). & Só teste & 2 & RU02, RU04, RU05, RU08 & Corrigir na próxima versão. Separar dados vindos do \texttt{gov.br} em cartão-resumo compacto diminui o tamanho aparente do formulário e ajuda na solução de AT02. \\\hline
+    AI02 & Mensagem ``Termo não encontrado.'' e ocultação das dicas de exemplo ao submeter busca vazia na Tela~01. & Só inspeção & 2 & RU01, RU02, RU06 & Corrigir na próxima versão. Ajuste rápido de vínculo no Figma para exibir a Tela~01a já desenhada na Entrega~2. \\\hline
+    AI06 & Truncamento do texto pré-selecionado no campo ``Assunto'' em largura mobile de 360~px (Tela~06). & Só inspeção & 1 & RU03, RA04 & Manter registrado. Severidade cosmética (1); será ajustado com quebra de linha ou rótulo mais curto quando o protótipo for refinado para testes mobile (C3). \\\hline
+    AI07 & Retorno inesperado à busca de ``IPVA'' ao acionar o botão Voltar nativo do Figma. & Só inspeção & 0 & Nenhum & Manter registrado (descartado). Severidade~0; comportamento exclusivo do histórico do Figma, sem efeito no sistema real. \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores (2026).}
+\end{quadro}\FloatBarrier
+
+Importante citar que cruzar a avaliação heurística com o
+teste mostrou bem como os dois métodos se completam. Três grupos de problemas
+apareceram nas duas fontes (AI01$\cdot$AT04, AI04$\cdot$AT02 e
+AI03$\cdot$AI05$\cdot$AT05), confirmando o valor da inspeção por pares como
+filtro inicial. Por outro lado, o teste mostrou o problema mais grave do projeto
+--- AT01 (barreira do \texttt{gov.br} em C2, severidade~4) ---, que passou pelos três inspetores justamente por terem familiaridade técnica e
+passarem pela Tela~04 sem dificuldade.
+
+% =====================================================================
+\chapter{Declaração de contribuição individual}\label{cap:contribuicao}
+% =====================================================================
+
+O Quadro~\ref{qua:contribuicao-e3} registra o que cada integrante do Grupo B fez
+na Entrega~3, indicando as sessões moderadas e observadas.
+
+\begin{quadro}[!htbp]
+  \caption{Contribuição individual na Entrega 3}\label{qua:contribuicao-e3}
+  \centering\footnotesize
+  \begin{tabularx}{\textwidth}{|P{3.2cm}|Y|P{2.2cm}|P{2.2cm}|}\hline
+    Integrante & Atividades realizadas na Entrega 3 & Sessões moderadas & Sessões observadas \\\hline
+    Karoline Rodrigues Costa & Condução presencial das sessões de teste com usuários (P1 a P7), aplicação do questionário SUS, apoio na consolidação da inspeção por pares e redação do relatório. & P1, P2, P3, P4, P5, P6, P7 & --- \\\hline
+    Leonardo Brito Gomes & Elaboração e ajustes do protótipo navegável no Figma e elaboração, redação técnica e diagramação em \LaTeX{} do relatório. & Nenhuma & Nenhuma \\\hline
+    Luiz Gustavo Silva Carvalho & Acompanhamento e condução presencial das sessões P1 a P6, registro e organização das gravações e evidências, análise dos achados e revisão do relatório. & Nenhuma & P1, P2, P3, P4, P5, P6 \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores (2026).}
+\end{quadro}\FloatBarrier
+
+% =====================================================================
+\chapter{Declaração de uso de inteligência artificial}\label{cap:ia}
+% =====================================================================
+
+\begin{quadro}[!htbp]
+  \caption{Uso de inteligência artificial na Entrega 3}\label{qua:ia-e3}
+  \centering\small
+  \begin{tabularx}{\textwidth}{|P{3.8cm}|Y|P{2.8cm}|}\hline
+    Ferramenta & Forma de uso & Etapa \\\hline
+    \texttt{mlx-whisper} (\texttt{mlx-community/\allowbreak whisper-large-v3-turbo}) & Transcrição automática local dos áudios e vídeos gravados nas sessões P1 a P7, seguida de curadoria por regras e conferência pelo grupo antes da citação de falas. & Transcrição das sessões de teste \\\hline
+    Claude (Anthropic) & Apoio na geração inicial da estrutura \LaTeX{} deste relatório e na verificação dos cálculos estatísticos (Clopper--Pearson, distribuição $t$ de Student e escores SUS), com revisão e responsabilidade dos autores. & Diagramação e estrutura \\\hline
+  \end{tabularx}
+  \fonte{Elaborado pelos autores (2026).}
+\end{quadro}\FloatBarrier
+
+\postextual
+
+\bibliography{referencias}
+
+\end{document}
